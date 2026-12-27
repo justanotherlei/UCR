@@ -1,0 +1,11 @@
+payload:
+- DOMAIN-SUFFIX,huggingface.co
+- DOMAIN-SUFFIX,hf.co
+- DOMAIN-SUFFIX,huggingfaceusercontent.com
+- DOMAIN-SUFFIX,github.io
+- DOMAIN-SUFFIX,ghcr.io
+- DOMAIN-SUFFIX,pythonhosted.org
+- DOMAIN-SUFFIX,npmjs.com
+- DOMAIN-SUFFIX,dockerhub.com
+- DOMAIN,dl.google.com
+- DOMAIN,redirector.gvt1.com
