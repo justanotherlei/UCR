@@ -44,3 +44,9 @@ payload:
 - DOMAIN-SUFFIX,perplexity.ai
 - DOMAIN-SUFFIX,mistral.ai
 - DOMAIN-SUFFIX,openrouter.ai
+- DOMAIN-SUFFIX,chat.com
+- DOMAIN-SUFFIX,chatgpt.site
+- DOMAIN-SUFFIX,deepmind.com
+- DOMAIN-SUFFIX,deepmind.google
+- DOMAIN-SUFFIX,g.ai
+- DOMAIN-SUFFIX,generativeai.google
