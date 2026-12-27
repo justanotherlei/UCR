@@ -1,0 +1,30 @@
+name: UCR daily
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['maintain.py', '.github/workflows/maintenance.yml']
+permissions:
+  contents: write
+concurrency: ucr-maintenance
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 maintain.py --test
+      - run: python3 maintain.py --apply
+      - run: python3 maintain.py --test
+      - name: Publish validated changes
+        run: |
+          git add ucr04.yaml tracking.json
+          if test -f changes.md; then git add changes.md; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh AI rules and source snapshot'
+          git push origin HEAD:main
